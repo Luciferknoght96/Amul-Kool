@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amul Kool Rose | Scroll Animation & Story</title>
+    
+    <!-- Google Fonts & Material Symbols -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800;900&family=Playfair+Display:ital,wght@1,500;1,600;1,700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-container-highest": "#e0e3e5",
+                        "secondary-fixed": "#dce1ff",
+                        "outline": "#847376",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "surface-container": "#eceef0",
+                        "on-surface-variant": "#524346",
+                        "primary-fixed": "#ffd9e0",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-dim": "#d8dadc",
+                        "surface": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-container": "#733949",
+                        "on-primary-fixed-variant": "#6e3545",
+                        "secondary-container": "#8fa7fe",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "on-surface": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#894c5c",
+                        "on-secondary-container": "#1d3989",
+                        "on-background": "#191c1e",
+                        "primary-fixed-dim": "#ffb1c3",
+                        "primary-container": "#f4a7b9",
+                        "tertiary-fixed": "#e2e2e2",
+                        "outline-variant": "#d6c1c5",
+                        "tertiary": "#5d5f5f",
+                        "background": "#f7f9fb",
+                        "secondary": "#4059aa",
+                        "inverse-primary": "#ffb1c3",
+                        "on-secondary-fixed-variant": "#264191",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#bbbcbc",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "on-tertiary-container": "#4a4c4c",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary-fixed": "#00164e",
+                        "on-error": "#ffffff",
+                        "primary": "#894c5c",
+                        "on-primary-fixed": "#380a1a",
+                        "surface-bright": "#f7f9fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "80px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "sm": "16px",
+                        "xl": "64px",
+                        "base": "4px",
+                        "lg": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-bold": ["Be Vietnam Pro"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface-bright text-on-surface font-body-md text-body-md antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+    
+    <!-- Simple Minimal Loader -->
+    <div id="loader">
+        <div class="loader-content">
+            <span class="loader-percentage" id="loader-progress">0%</span>
+            <div class="loader-bar-bg">
+                <div class="loader-bar-fill" id="loader-bar"></div>
+            </div>
+            <span class="loader-text">Loading Frames...</span>
+        </div>
+    </div>
+
+    <!-- Sticky Glass Navigation Bar -->
+    <nav class="sticky top-0 w-full z-[100] h-20 border-b border-transparent backdrop-blur-xl bg-transparent shadow-none transition-all duration-300" id="global-nav">
+        <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full max-w-7xl mx-auto h-full">
+            <!-- Brand -->
+            <a class="flex items-center gap-xs hover:scale-105 transition-transform duration-300" href="#top">
+                <span class="font-headline-md text-headline-md font-black text-secondary tracking-tighter">Amul Kool</span>
+            </a>
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex items-center gap-lg">
+                <a class="text-on-surface-variant font-medium hover:text-primary hover:scale-105 transition-all duration-300" href="#top">Intro Swirl</a>
+                <a class="text-on-surface-variant font-medium hover:text-primary hover:scale-105 transition-all duration-300" href="#flavors">Our Flavors</a>
+                <a class="text-on-surface-variant font-medium hover:text-primary hover:scale-105 transition-all duration-300" href="#nutrients">Nutrients</a>
+                <a class="text-on-surface-variant font-medium hover:text-primary hover:scale-105 transition-all duration-300" href="#store">Store Finder</a>
+            </div>
+            <!-- Actions -->
+            <div class="flex items-center gap-md">
+                <button class="hidden md:flex items-center justify-center bg-secondary text-on-secondary px-sm py-xs rounded-full font-label-bold text-label-bold hover:scale-105 transition-all duration-300 shadow-sm shadow-secondary/20">
+                    Shop Now
+                </button>
+                <button class="text-on-surface-variant hover:text-primary hover:scale-105 transition-all duration-300 p-xs rounded-full hover:bg-surface-variant/50 flex items-center justify-center">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_bag</span>
+                </button>
+                <button class="md:hidden text-on-surface-variant p-xs">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Scroll Animation Section Wrapper -->
+    <div class="scroll-anim-wrapper" id="top">
+        <!-- Canvas for Image Animation (Fixed Background) -->
+        <canvas id="scroll-canvas"></canvas>
+
+        <!-- Floating Intro Text Overlay -->
+        <div class="scroll-anim-text">
+            <h1 class="anim-title">Amul Kool</h1>
+            <div class="twinkle-divider">
+                <span class="twinkle-line"></span>
+                <svg class="twinkle-star" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#ffb1c3"/>
+                </svg>
+                <span class="twinkle-line"></span>
+            </div>
+            <p class="anim-subtitle">The taste of India</p>
+        </div>
+    </div>
+
+    <!-- Stitched Website Sections Wrapper -->
+    <div class="content-wrapper">
+        <main>
+            <!-- Our Flavors Section -->
+            <section class="scroll-mt-20" id="flavors">
+                <!-- Featured Hero Section -->
+                <div class="relative min-h-[750px] lg:min-h-[921px] flex items-center justify-center pt-20 pb-xl overflow-hidden px-margin-mobile md:px-margin-desktop">
+                    <!-- Decorative Background Elements -->
+                    <div class="absolute inset-0 pointer-events-none -z-10 bg-gradient-to-br from-primary-fixed/30 to-background"></div>
+                    <div class="absolute top-1/4 -right-1/4 w-[800px] h-[800px] bg-primary-container/20 rounded-full blur-[120px] mix-blend-multiply -z-10"></div>
+                    <div class="absolute -bottom-1/4 -left-1/4 w-[600px] h-[600px] bg-secondary-container/10 rounded-full blur-[100px] mix-blend-multiply -z-10"></div>
+                    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+                        <!-- Text Content -->
+                        <div class="order-2 lg:order-1 flex flex-col items-start space-y-md z-10">
+                            <span class="px-sm py-base rounded-full border border-primary/20 bg-primary-fixed/50 text-primary font-label-bold text-label-sm uppercase tracking-widest inline-flex items-center gap-xs">
+                                <span class="material-symbols-outlined text-[16px]">local_florist</span>
+                                Featured Flavor
+                            </span>
+                            <h1 class="font-headline-lg-mobile text-headline-lg-mobile lg:font-headline-lg lg:text-headline-lg text-on-background">
+                                Experience the <br/>
+                                <span class="text-primary">Chill of Rose.</span>
+                            </h1>
+                            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+                                The timeless elegance of real rose petals blended with farm-fresh milk. A perfectly chilled escape that revitalizes your senses with every sip. Unapologetically refreshing.
+                            </p>
+                            <!-- Chill Meter -->
+                            <div class="w-full max-w-sm bg-surface-container-high rounded-full h-3 mt-sm overflow-hidden flex items-center shadow-inner relative">
+                                <div class="absolute inset-y-0 left-0 bg-gradient-to-r from-white to-primary w-4/5 rounded-full"></div>
+                                <span class="absolute right-md text-[10px] font-label-bold text-on-surface-variant z-10 mix-blend-difference text-white">Perfectly Chilled</span>
+                            </div>
+                            <div class="flex flex-wrap gap-sm mt-md w-full">
+                                <button class="bg-secondary text-on-secondary px-lg py-sm rounded-full font-label-bold text-label-bold hover:scale-[1.02] transition-transform shadow-lg shadow-secondary/20 flex items-center gap-xs">
+                                    Add to Bag - $2.99
+                                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                                </button>
+                                <a href="#store" class="bg-primary-fixed/10 text-primary border border-primary/20 px-lg py-sm rounded-full font-label-bold text-label-bold hover:scale-[1.02] hover:bg-primary-fixed/20 transition-all flex items-center justify-center gap-xs">
+                                    <span class="material-symbols-outlined text-[18px]">location_on</span>
+                                    Where to Buy
+                                </a>
+                            </div>
+                            <div class="flex gap-sm mt-sm">
+                                <span class="px-sm py-base rounded-full border border-outline-variant bg-surface text-on-surface-variant font-label-sm text-label-sm flex items-center gap-xs">
+                                    <span class="material-symbols-outlined text-[14px]">science</span> 200ml Bottle
+                                </span>
+                                <span class="px-sm py-base rounded-full border border-outline-variant bg-surface text-on-surface-variant font-label-sm text-label-sm flex items-center gap-xs">
+                                    <span class="material-symbols-outlined text-[14px]">local_drink</span> 250ml Can
+                                </span>
+                            </div>
+                        </div>
+                        <!-- Featured Image -->
+                        <div class="order-1 lg:order-2 relative flex justify-center items-center h-[400px] lg:h-[600px]">
+                            <!-- Decorative Circle Behind Bottle -->
+                            <div class="absolute w-[250px] h-[250px] lg:w-[400px] lg:h-[400px] bg-primary-fixed rounded-full shadow-[0_0_60px_rgba(255,177,195,0.4)] transition-transform duration-700 ease-in-out hover:scale-105"></div>
+                            <img alt="Featured Amul Kool Rose bottle standing elegantly" class="relative z-10 h-full max-h-[500px] w-auto object-contain drop-shadow-2xl hover:-translate-y-4 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3RzCfVwCgV3nUFueQVFdN0QJjaG9KJMq5v6dt7tvxQhKgVv3LmcJO2CKvqiUpWj93X_9mm750yNCUpA76EmmbK7S0Q_W5M8Bamm5bgOU5W5YH376tXluoeblZYB6WZagCxQFh3SWUjsokXz_2AvwD5hMpB76V6NsvNBocox204hO04zzFTQyUmd5s0qRRn_ZpCObkDnYCd_2Dltyq-t1wCCNtJgVWtO7FGkKm_3vrqfN_zMJeXaw1rZ6LsxJk19n_pfjVI06Io5w"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Grid Section -->
+                <div class="py-xl px-margin-mobile md:px-margin-desktop bg-surface-bright relative">
+                    <div class="max-w-7xl mx-auto">
+                        <div class="flex flex-col md:flex-row justify-between items-end mb-lg gap-md border-b border-surface-variant pb-md">
+                            <div>
+                                <h2 class="font-headline-md text-headline-md text-on-background">Explore All Flavors</h2>
+                                <p class="font-body-md text-body-md text-on-surface-variant mt-xs">Discover your perfect refreshment.</p>
+                            </div>
+                            <!-- Filter Chips -->
+                            <div class="flex gap-xs overflow-x-auto pb-sm w-full md:w-auto hide-scrollbar" id="flavor-tabs">
+                                <button class="px-md py-xs rounded-full border border-primary bg-primary-fixed text-primary font-label-bold text-label-sm whitespace-nowrap tab-btn active" data-filter="all">All Flavors</button>
+                                <button class="px-md py-xs rounded-full border border-outline-variant bg-surface text-on-surface-variant font-label-bold text-label-sm hover:bg-surface-container transition-colors whitespace-nowrap tab-btn" data-filter="milk">Milk Based</button>
+                                <button class="px-md py-xs rounded-full border border-outline-variant bg-surface text-on-surface-variant font-label-bold text-label-sm hover:bg-surface-container transition-colors whitespace-nowrap tab-btn" data-filter="cafe">Café</button>
+                            </div>
+                        </div>
+                        <!-- Bento Grid Layout -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md lg:gap-lg" id="flavor-grid">
+                            <!-- Flavor Card 1: Badam -->
+                            <div class="glass rounded-xl p-md flex flex-col relative overflow-visible group hover:shadow-[0_12px_40px_0_rgba(64,89,170,0.15)] transition-all duration-300 flavor-card" data-category="milk">
+                                <div class="absolute top-sm right-sm z-20">
+                                    <button class="p-xs bg-white rounded-full text-secondary hover:text-primary transition-colors shadow-sm">
+                                        <span class="material-symbols-outlined text-[20px]">favorite_border</span>
+                                    </button>
+                                </div>
+                                <div class="h-48 w-full flex justify-center items-end -mt-12 mb-sm relative">
+                                    <div class="absolute bottom-0 w-32 h-8 bg-black/5 rounded-[100%] blur-md"></div>
+                                    <img alt="Amul Kool Badam flavor bottle" class="h-56 w-auto object-contain relative z-10 group-hover:-translate-y-2 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj9XqabZUdS0OoedXSFx5EdkcGg0Lx1kTmIsLCToFnClPe6n4ESCpiBRe-RTy45FYFlwOxy0dHRUhpPbcKijF5oYGuZDUZ8K_Bb1lKF9tb7WNc8971CVWEOE4-Wy8KMBkkbfFZus1yYFDtB2PyK5BSrXygDCTHP424O-K4kNYvGGFlvtbRTt-3CJB4urcu3ROw0lyZInfAE_v6aj6OE3tQ-xk-WgDCC-2wgazswM_Yyxb9cFav5QMWAbJKdq2b_hJESzdsQwxiBMk"/>
+                                </div>
+                                <div class="mt-auto pt-sm">
+                                    <span class="text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-base block">Nutty Delight</span>
+                                    <h3 class="font-headline-md text-[20px] leading-tight font-bold text-on-background">Badam (Almond)</h3>
+                                    <p class="font-body-md text-sm text-on-surface-variant mt-xs line-clamp-2">Rich, creamy milk blended with the finest almonds for a wholesome treat.</p>
+                                    <div class="flex items-center justify-between mt-md pt-sm border-t border-surface-variant">
+                                        <span class="font-label-bold text-lg text-primary">$2.99</span>
+                                        <button class="bg-secondary/10 text-secondary hover:bg-secondary hover:text-white px-sm py-xs rounded-full font-label-sm text-label-sm transition-colors flex items-center gap-xs">
+                                            <span class="material-symbols-outlined text-[16px]">add_shopping_cart</span> Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Flavor Card 2: Kesar -->
+                            <div class="glass rounded-xl p-md flex flex-col relative overflow-visible group hover:shadow-[0_12px_40px_0_rgba(64,89,170,0.15)] transition-all duration-300 flavor-card" data-category="milk">
+                                <div class="absolute top-sm right-sm z-20">
+                                    <button class="p-xs bg-white rounded-full text-secondary hover:text-primary transition-colors shadow-sm">
+                                        <span class="material-symbols-outlined text-[20px]">favorite_border</span>
+                                    </button>
+                                </div>
+                                <div class="h-48 w-full flex justify-center items-end -mt-12 mb-sm relative">
+                                    <div class="absolute bottom-0 w-32 h-8 bg-black/5 rounded-[100%] blur-md"></div>
+                                    <img alt="Amul Kool Kesar flavor bottle" class="h-56 w-auto object-contain relative z-10 group-hover:-translate-y-2 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf5y8wvaW-arSVEXBG1-nYXhCDovJJgyX4LCBBJ2VcFqnpjj5AdUIhRkgslkpy3E5E-6KN3_8TqcN-POYUay1IOF2BAsW2YbisSfZDqUbkEalM-xwXKLYVDWdahjJst_mvsXAExiSTM1qY225q1xK0Qqd0JViQIFV5DwW1N-qRmW5YuWWgS70lj8mG4jgPFxLOrxMk9haaOqpffCoqsHxgczYqwx6HIntuwKGGtZd8oFmwwuQWD-OD-sNLtLsr6PG2_4l7K-X6QTA"/>
+                                </div>
+                                <div class="mt-auto pt-sm">
+                                    <span class="text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-base block">Royal Infusion</span>
+                                    <h3 class="font-headline-md text-[20px] leading-tight font-bold text-on-background">Kesar (Saffron)</h3>
+                                    <p class="font-body-md text-sm text-on-surface-variant mt-xs line-clamp-2">A luxurious blend of chilled milk infused with aromatic, premium saffron strands.</p>
+                                    <div class="flex items-center justify-between mt-md pt-sm border-t border-surface-variant">
+                                        <span class="font-label-bold text-lg text-primary">$3.29</span>
+                                        <button class="bg-secondary/10 text-secondary hover:bg-secondary hover:text-white px-sm py-xs rounded-full font-label-sm text-label-sm transition-colors flex items-center gap-xs">
+                                            <span class="material-symbols-outlined text-[16px]">add_shopping_cart</span> Add
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Flavor Card 3: Cafe -->
+                            <div class="glass rounded-xl p-md flex flex-row items-center relative overflow-hidden group hover:shadow-[0_12px_40px_0_rgba(137,76,92,0.15)] transition-all duration-300 md:col-span-2 lg:col-span-1 bg-gradient-to-br from-surface-bright to-surface-container-low flavor-card" data-category="cafe">
+                                <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-secondary/10 rounded-full blur-2xl"></div>
+                                <div class="w-1/2 flex flex-col justify-center h-full z-10 pr-sm">
+                                    <span class="text-secondary font-label-sm text-label-sm uppercase tracking-wider mb-base block">Energy Boost</span>
+                                    <h3 class="font-headline-md text-[20px] leading-tight font-bold text-on-background">Kool Café</h3>
+                                    <p class="font-body-md text-sm text-on-surface-variant mt-xs mb-md line-clamp-2">Cold coffee blended to perfection for that instant, refreshing caffeine kick.</p>
+                                    <button class="bg-secondary text-on-secondary hover:scale-[1.02] px-sm py-xs rounded-full font-label-sm text-label-sm transition-transform w-fit flex items-center gap-xs shadow-md">
+                                        Shop Now <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+                                    </button>
+                                </div>
+                                <div class="w-1/2 h-full flex justify-center items-center relative z-10">
+                                    <img alt="Amul Kool Cafe flavor bottle" class="h-48 w-auto object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9qsFc231o4ZMQ7n1UXjkGrOzPnCr9AamhEkDRe8pO5Bd3G8I-qLxNXiQame9uAC4BOzN2SOXidWzilWFPUV50atK51ymX8BxCOoERrqalqQv-TgH2rYGrZ5C6cBGWutCWPkVfrpspJdYsHSHp8xHqgAUNOX7fsA_Q5ATiE4k3ZvU0P-tQ2E_8TFlkM8ReYIfHyaCCnITJafucKR3iOWSWKH_GCRrjJoibPCgdhJKANh-yybcMOGAWYM1IMGaeg2w8fAhNPsKPfec"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Nutrients Section -->
+            <section class="scroll-mt-20 bg-surface" id="nutrients">
+                <!-- Nutrients Hero -->
+                <div class="relative pt-xl pb-32 px-margin-desktop overflow-hidden">
+                    <div class="absolute inset-0 z-0 bg-primary-fixed/30 rounded-br-[100px] pointer-events-none"></div>
+                    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-xl items-center relative z-10">
+                        <div>
+                            <span class="inline-block px-4 py-1 rounded-full border border-primary text-primary font-label-bold text-label-bold mb-md glass-panel">Health &amp; Vitality</span>
+                            <h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-md">Refreshment that <br/><span class="gradient-text">Nourishes.</span></h1>
+                            <p class="font-body-lg text-body-lg text-on-surface-variant mb-lg max-w-lg">
+                                Discover the perfect balance of authentic rose flavor and the wholesome goodness of pure milk. Amul Kool Rose isn't just a drink; it's a cooling escape packed with essential nutrients to keep you vibrant and energized throughout the day.
+                            </p>
+                            <div class="flex gap-4">
+                                <div class="glass-panel p-4 rounded-xl flex items-center gap-3 soft-glow">
+                                    <span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+                                    <div>
+                                        <p class="font-label-bold text-label-bold text-on-surface">Naturally</p>
+                                        <p class="font-body-md text-body-md text-on-surface-variant">Cooling</p>
+                                    </div>
+                                </div>
+                                <div class="glass-panel p-4 rounded-xl flex items-center gap-3 soft-glow">
+                                    <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">favorite</span>
+                                    <div>
+                                        <p class="font-label-bold text-label-bold text-on-surface">Calcium</p>
+                                        <p class="font-body-md text-body-md text-on-surface-variant">Rich</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative flex justify-center">
+                            <div class="absolute inset-0 bg-primary-container blur-3xl opacity-30 rounded-full w-3/4 h-3/4 m-auto"></div>
+                            <img alt="Amul Kool Rose Bottle" class="relative z-10 w-full max-w-md object-contain transform hover:-translate-y-4 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIobFGTpkx8oHSzFQBOPyQEO5VR8JhpTJrLybElcA2zPwqkdOL4dihZ_4wBC0g6ebI87hM5KXNuwPMVE-FUtAW499mssJ9xo7bEwdZqrtljlMZnuvfU_oHLHSwzEHjXYy69G14nDA6sb3Ae1tJJx7BYzb22Yp_tSokJsdJJytnVQOqdVHhKJ_keylweIWBVqJ_no-fnVQsEF9Pc2TUZ2pA1ai5CoAjuiz1kCryQFKW9AqemkPfDTjOfjtMYLW-W8T3-c_aWbXUMgk"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bento Grid Breakdown -->
+                <div class="py-xl px-margin-mobile md:px-margin-desktop bg-surface-bright relative border-t border-surface-variant">
+                    <div class="max-w-7xl mx-auto">
+                        <div class="text-center mb-xl">
+                            <h2 class="font-headline-md text-headline-md text-on-surface mb-4">What's Inside Matters</h2>
+                            <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">A transparent look at the building blocks of your favorite refreshing drink. Wholesome ingredients for a healthier you.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Calcium Card -->
+                            <div class="glass-panel p-8 rounded-3xl soft-glow col-span-1 md:col-span-2 relative overflow-hidden group">
+                                <div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+                                    <span class="material-symbols-outlined text-[120px]">done</span>
+                                </div>
+                                <div class="relative z-10">
+                                    <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center mb-6">
+                                        <span class="material-symbols-outlined">done</span>
+                                    </div>
+                                    <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Rich in Calcium</h3>
+                                    <p class="font-body-md text-body-md text-on-surface-variant mb-6 max-w-md">Essential for maintaining strong bones and teeth. Each serving provides a significant portion of your daily recommended intake, making it a delicious way to support skeletal health.</p>
+                                    <div class="mt-auto">
+                                        <div class="flex justify-between font-label-sm text-label-sm mb-2 text-on-surface-variant">
+                                            <span>Daily Value</span>
+                                            <span class="font-bold text-primary">25%</span>
+                                        </div>
+                                        <div class="w-full bg-surface-container-high rounded-full h-2">
+                                            <div class="bg-primary h-2 rounded-full w-1/4"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Protein Card -->
+                            <div class="glass-panel p-8 rounded-3xl soft-glow relative overflow-hidden group bg-secondary-fixed-dim/20">
+                                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                                    <span class="material-symbols-outlined text-[80px]">fitness_center</span>
+                                </div>
+                                <div class="relative z-10 h-full flex flex-col">
+                                    <div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-6">
+                                        <span class="material-symbols-outlined">fitness_center</span>
+                                    </div>
+                                    <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Quality Protein</h3>
+                                    <p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">Sourced from pure milk, providing essential amino acids for muscle repair and sustained energy.</p>
+                                    <div class="text-3xl font-black text-secondary">8g <span class="font-body-md text-body-md font-normal text-on-surface-variant">/ serve</span></div>
+                                </div>
+                            </div>
+                            <!-- Vitamins Card -->
+                            <div class="glass-panel p-8 rounded-3xl soft-glow relative overflow-hidden group">
+                                <div class="relative z-10">
+                                    <div class="w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center mb-6">
+                                        <span class="material-symbols-outlined">wb_sunny</span>
+                                    </div>
+                                    <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Essential Vitamins</h3>
+                                    <p class="font-body-md text-body-md text-on-surface-variant mb-4">Fortified with key vitamins to support overall well-being and immunity.</p>
+                                    <div class="flex gap-2 flex-wrap">
+                                        <span class="px-3 py-1 bg-surface-container rounded-full font-label-sm text-label-sm text-on-surface">Vit A</span>
+                                        <span class="px-3 py-1 bg-surface-container rounded-full font-label-sm text-label-sm text-on-surface">Vit D</span>
+                                        <span class="px-3 py-1 bg-surface-container rounded-full font-label-sm text-label-sm text-on-surface">B Complex</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Cooling Properties -->
+                            <div class="glass-panel p-8 rounded-3xl soft-glow col-span-1 md:col-span-2 relative overflow-hidden group bg-primary-fixed/20 border-primary/20">
+                                <div class="relative z-10 flex flex-col md:flex-row items-center gap-lg h-full">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-4">
+                                            <span class="material-symbols-outlined text-primary">ac_unit</span>
+                                            <span class="font-label-bold text-label-bold text-primary tracking-widest uppercase">Ayurvedic Roots</span>
+                                        </div>
+                                        <h3 class="font-headline-md text-headline-md text-on-surface mb-4">Natural Coolant</h3>
+                                        <p class="font-body-md text-body-md text-on-surface-variant mb-6">Rose extract is traditionally known for its cooling properties. Combined with cold milk, it helps reduce body heat, making it the perfect restorative beverage during warm days or after intense activity.</p>
+                                        <!-- Refreshment Bar Component -->
+                                        <div class="mb-2">
+                                            <span class="font-label-sm text-label-sm text-on-surface-variant mb-1 block">Cooling Intensity</span>
+                                            <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden">
+                                                <div class="h-full bg-gradient-to-r from-white to-primary w-[85%] rounded-full"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="w-full md:w-1/3 flex justify-center">
+                                        <div class="w-32 h-32 rounded-full bg-white/50 backdrop-blur-md flex items-center justify-center shadow-lg border border-white/40">
+                                            <span class="material-symbols-outlined text-5xl text-primary" style="font-variation-settings: 'wght' 200;">local_florist</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison Section -->
+                <div class="py-xl px-margin-mobile md:px-margin-desktop bg-surface relative border-t border-surface-variant">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="text-center mb-xl">
+                            <h2 class="font-headline-md text-headline-md text-on-surface mb-4">The Smarter Choice</h2>
+                            <p class="font-body-md text-body-md text-on-surface-variant">See how Amul Kool Rose stacks up against typical carbonated soft drinks.</p>
+                        </div>
+                        <div class="glass-panel rounded-3xl overflow-hidden soft-glow">
+                            <div class="grid grid-cols-3 border-b border-outline-variant/30 bg-surface-container-low/50 p-4">
+                                <div class="col-span-1 font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider text-sm flex items-center">Feature</div>
+                                <div class="col-span-1 text-center font-headline-md text-headline-md text-primary">Amul Kool Rose</div>
+                                <div class="col-span-1 text-center font-label-bold text-label-bold text-on-surface-variant flex items-center justify-center">Carbonated Drinks</div>
+                            </div>
+                            <div class="grid grid-cols-3 border-b border-outline-variant/30 p-6 items-center hover:bg-surface-bright/50 transition-colors">
+                                <div class="col-span-1 font-body-md text-body-md text-on-surface font-medium">Base Ingredient</div>
+                                <div class="col-span-1 text-center font-body-md text-body-md text-on-surface">Pure Milk</div>
+                                <div class="col-span-1 text-center font-body-md text-body-md text-on-surface-variant">Carbonated Water</div>
+                            </div>
+                            <div class="grid grid-cols-3 border-b border-outline-variant/30 p-6 items-center hover:bg-surface-bright/50 transition-colors">
+                                <div class="col-span-1 font-body-md text-body-md text-on-surface font-medium">Calcium Content</div>
+                                <div class="col-span-1 flex justify-center text-primary"><span class="material-symbols-outlined">check_circle</span></div>
+                                <div class="col-span-1 flex justify-center text-on-surface-variant opacity-50"><span class="material-symbols-outlined">cancel</span></div>
+                            </div>
+                            <div class="grid grid-cols-3 border-b border-outline-variant/30 p-6 items-center hover:bg-surface-bright/50 transition-colors">
+                                <div class="col-span-1 font-body-md text-body-md text-on-surface font-medium">Protein</div>
+                                <div class="col-span-1 flex justify-center text-primary"><span class="material-symbols-outlined">check_circle</span></div>
+                                <div class="col-span-1 flex justify-center text-on-surface-variant opacity-50"><span class="material-symbols-outlined">cancel</span></div>
+                            </div>
+                            <div class="grid grid-cols-3 p-6 items-center hover:bg-surface-bright/50 transition-colors">
+                                <div class="col-span-1 font-body-md text-body-md text-on-surface font-medium">Energy Source</div>
+                                <div class="col-span-1 text-center font-body-md text-body-md text-on-surface">Sustained (Milk fat &amp; sugars)</div>
+                                <div class="col-span-1 text-center font-body-md text-body-md text-on-surface-variant">Spike &amp; Crash (Added sugars)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Store Locator Section -->
+            <section class="scroll-mt-20 flex flex-col md:flex-row h-auto md:h-[750px] w-full border-t border-surface-variant relative" id="store">
+                <!-- Left Panel: Search & List -->
+                <aside class="w-full md:w-[450px] lg:w-[500px] flex-shrink-0 bg-surface-bright flex flex-col h-[600px] md:h-full md:border-r border-surface-variant z-10 shadow-lg md:shadow-none relative">
+                    <!-- Search Header -->
+                    <div class="p-margin-mobile md:p-md border-b border-surface-variant bg-surface-bright z-20">
+                        <h1 class="font-headline-md text-headline-md text-on-surface mb-sm">Find Your Chill</h1>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md">Locate Amul Parlours and authorized retailers nearby.</p>
+                        <!-- Search Input -->
+                        <div class="relative group">
+                            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+                            <input id="store-search-input" class="w-full pl-12 pr-4 py-3 bg-surface rounded-xl border border-surface-variant focus:border-primary focus:ring-2 focus:ring-primary-container/50 outline-none transition-all font-body-md text-on-surface shadow-sm" placeholder="Enter City or Pincode" type="text" value="Mumbai, 400001"/>
+                            <button id="locate-me-btn" class="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-secondary hover:text-primary transition-colors hover:bg-primary-container/20 rounded-full" title="Use current location">
+                                <span class="material-symbols-outlined">my_location</span>
+                            </button>
+                        </div>
+                        <!-- Filters -->
+                        <div class="flex gap-xs mt-sm overflow-x-auto pb-2 scrollbar-hide" id="store-type-filters">
+                            <button class="store-filter-btn active-store-filter flex-shrink-0 px-4 py-1.5 rounded-full border border-primary bg-primary-container/20 text-primary font-label-bold text-label-sm hover:bg-primary-container/40 transition-colors flex items-center gap-xs" data-filter="all">
+                                <span class="material-symbols-outlined text-[16px]">storefront</span>
+                                All Stores
+                            </button>
+                            <button class="store-filter-btn flex-shrink-0 px-4 py-1.5 rounded-full border border-surface-variant bg-surface text-on-surface-variant font-label-sm text-label-sm hover:border-primary hover:text-primary transition-colors flex items-center gap-xs" data-filter="parlour">
+                                <span class="material-symbols-outlined text-[16px]">storefront</span>
+                                Parlours
+                            </button>
+                            <button class="store-filter-btn flex-shrink-0 px-4 py-1.5 rounded-full border border-surface-variant bg-surface text-on-surface-variant font-label-sm text-label-sm hover:border-primary hover:text-primary transition-colors flex items-center gap-xs" data-filter="retailer">
+                                <span class="material-symbols-outlined text-[16px]">shopping_cart</span>
+                                Retailers
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Store List -->
+                    <div id="store-list-container" class="flex-grow overflow-y-auto bg-surface-container-lowest p-margin-mobile md:p-md flex flex-col gap-sm">
+                        <!-- Store Card 1 (Active) -->
+                        <div class="store-card glass-panel p-4 rounded-xl cursor-pointer border-2 border-primary shadow-[0_4px_20px_rgba(137,76,92,0.1)] transition-all relative overflow-hidden group" data-id="colaba" data-type="parlour">
+                            <div class="absolute right-0 top-0 w-16 h-16 bg-primary-container/30 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-headline-md text-headline-md !text-[18px] text-on-surface">Amul Parlour - Colaba</h3>
+                                <span class="bg-primary-container text-on-primary-container px-2 py-0.5 rounded text-label-sm font-label-bold whitespace-nowrap">0.5 km</span>
+                            </div>
+                            <p class="font-body-md text-[14px] text-on-surface-variant mb-3 flex items-start gap-1">
+                                <span class="material-symbols-outlined text-[16px] mt-0.5 text-tertiary">location_on</span>
+                                12, Causeway Road, Colaba, Mumbai, Maharashtra 400001
+                            </p>
+                            <div class="flex items-center gap-4 mb-4">
+                                <span class="flex items-center gap-1 font-label-sm text-[13px] text-secondary">
+                                    <span class="material-symbols-outlined text-[14px] text-secondary">schedule</span>
+                                    Open until 10:00 PM
+                                </span>
+                                <span class="flex items-center gap-1 font-label-sm text-[13px] text-on-surface-variant">
+                                    <span class="material-symbols-outlined text-[14px]">local_drink</span>
+                                    Rose in stock
+                                </span>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="flex-1 bg-secondary text-on-secondary py-2 rounded-lg font-label-bold text-label-sm hover:bg-secondary/90 transition-colors flex items-center justify-center gap-1 shadow-sm">
+                                    <span class="material-symbols-outlined text-[18px]">directions</span>
+                                    Directions
+                                </button>
+                                <button class="flex-1 bg-surface-variant text-on-surface-variant py-2 rounded-lg font-label-bold text-label-sm hover:bg-surface-dim transition-colors flex items-center justify-center gap-1">
+                                    <span class="material-symbols-outlined text-[18px]">call</span>
+                                    Call
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Store Card 2 -->
+                        <div class="store-card bg-surface p-4 rounded-xl cursor-pointer border border-surface-variant hover:border-primary/50 hover:shadow-md transition-all group" data-id="fort" data-type="retailer">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-label-bold text-[16px] text-on-surface group-hover:text-primary transition-colors">Daily Needs Supermart</h3>
+                                <span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded text-label-sm font-label-bold whitespace-nowrap">1.2 km</span>
+                            </div>
+                            <p class="font-body-md text-[14px] text-on-surface-variant mb-3 flex items-start gap-1">
+                                <span class="material-symbols-outlined text-[16px] mt-0.5 text-tertiary">location_on</span>
+                                Shop 4, Fort Market, DN Road, Mumbai, 400001
+                            </p>
+                            <div class="flex items-center gap-4">
+                                <span class="flex items-center gap-1 font-label-sm text-[13px] text-secondary">
+                                    <span class="material-symbols-outlined text-[14px] text-secondary">schedule</span>
+                                    Open until 11:00 PM
+                                </span>
+                            </div>
+                        </div>
+                        <!-- Store Card 3 -->
+                        <div class="store-card bg-surface p-4 rounded-xl cursor-pointer border border-surface-variant hover:border-primary/50 hover:shadow-md transition-all group" data-id="nariman" data-type="retailer">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-label-bold text-[16px] text-on-surface group-hover:text-primary transition-colors">Reliance Fresh - Nariman Point</h3>
+                                <span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded text-label-sm font-label-bold whitespace-nowrap">2.5 km</span>
+                            </div>
+                            <p class="font-body-md text-[14px] text-on-surface-variant mb-3 flex items-start gap-1">
+                                <span class="material-symbols-outlined text-[16px] mt-0.5 text-tertiary">location_on</span>
+                                Ground Floor, Express Towers, Nariman Point, Mumbai
+                            </p>
+                            <div class="flex items-center gap-4">
+                                <span class="flex items-center gap-1 font-label-sm text-[13px] text-on-surface-variant">
+                                    <span class="material-symbols-outlined text-[14px]">schedule</span>
+                                    Closes at 9:00 PM
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+                <!-- Right Panel: Interactive Map Area -->
+                <div class="flex-grow relative bg-surface-container-high min-h-[400px] md:h-full">
+                    <!-- Gradient Overlay for smooth transition from list to map -->
+                    <div class="hidden md:block absolute left-0 top-0 bottom-0 w-8 map-gradient-overlay z-10 pointer-events-none"></div>
+                    <!-- Map Image Placeholder (Simulating an interactive map) -->
+                    <div class="absolute inset-0 w-full h-full bg-surface-container-highest overflow-hidden">
+                        <div id="map-viewport" class="absolute inset-0 w-full h-full transition-all duration-500 origin-center">
+                            <!-- Decorative map pattern -->
+                            <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#894c5c 1px, transparent 1px); background-size: 20px 20px;"></div>
+                            <!-- Map Background Image -->
+                            <img id="map-bg-img" alt="Map of Mumbai" class="w-full h-full object-cover opacity-60 mix-blend-multiply transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7N38w5eMR6Tc86paBkLQOvrQFzVylFFAU0MLI_fy_NU5ewoTeSLZiAIiWP2HmNgl1hJfN1tu6NB9--Leb0NIVLwskmlCyYnVbiowBFUPzP0A06bSIwQphR2kYuYjSpOpN-B41dmfznDqTMRPrFhm3DDSux9OXkAJC1Z0_veQKHTaie_9Xk_AXL01xs8xqsfJPBbi6cU5cBo2YXiDL6bn5V19pCN2skwBZ_rjG_ZcAolnk13X3aWu5uoDjJh7XaMWQEdl3Bg0zAk0"/>
+                            
+                            <!-- Interactive Map Pins -->
+                            <!-- Pin (Colaba) -->
+                            <div id="pin-colaba" class="map-pin absolute top-[45%] left-[40%] transform -translate-x-1/2 -translate-y-1/2 z-20 group cursor-pointer" data-id="colaba">
+                                <div class="ripple-effect absolute inset-0 bg-primary/30 rounded-full animate-ping opacity-75 scale-150"></div>
+                                <div class="marker-container relative w-12 h-12 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-lg border-2 border-white transform transition-transform duration-300 group-hover:scale-110 scale-110">
+                                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">storefront</span>
+                                </div>
+                                <div class="tooltip-container absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-48 glass-panel p-2 rounded-lg opacity-100 transition-opacity pointer-events-none shadow-lg">
+                                    <p class="font-label-bold text-[12px] text-on-surface text-center">Amul Parlour - Colaba</p>
+                                </div>
+                            </div>
+                            <!-- Pin (Fort) -->
+                            <div id="pin-fort" class="map-pin absolute top-[35%] left-[45%] transform -translate-x-1/2 -translate-y-1/2 z-10 group cursor-pointer" data-id="fort">
+                                <div class="ripple-effect absolute inset-0 bg-primary/30 rounded-full animate-ping opacity-75 scale-150 hidden"></div>
+                                <div class="marker-container relative w-8 h-8 bg-surface text-secondary rounded-full flex items-center justify-center shadow-md border-2 border-secondary/50 transition-all duration-300 group-hover:bg-secondary group-hover:text-on-secondary group-hover:scale-110">
+                                    <span class="material-symbols-outlined text-[16px]">shopping_cart</span>
+                                </div>
+                                <div class="tooltip-container absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-48 glass-panel p-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
+                                    <p class="font-label-bold text-[12px] text-on-surface text-center">Daily Needs Supermart</p>
+                                </div>
+                            </div>
+                            <!-- Pin (Nariman Point) -->
+                            <div id="pin-nariman" class="map-pin absolute top-[50%] left-[35%] transform -translate-x-1/2 -translate-y-1/2 z-10 group cursor-pointer" data-id="nariman">
+                                <div class="ripple-effect absolute inset-0 bg-primary/30 rounded-full animate-ping opacity-75 scale-150 hidden"></div>
+                                <div class="marker-container relative w-8 h-8 bg-surface text-secondary rounded-full flex items-center justify-center shadow-md border-2 border-secondary/50 transition-all duration-300 group-hover:bg-secondary group-hover:text-on-secondary group-hover:scale-110">
+                                    <span class="material-symbols-outlined text-[16px]">shopping_cart</span>
+                                </div>
+                                <div class="tooltip-container absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-48 glass-panel p-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
+                                    <p class="font-label-bold text-[12px] text-on-surface text-center">Reliance Fresh - Nariman Point</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Floating Action Controls on Map -->
+                    <div class="absolute bottom-10 right-10 flex flex-col gap-2 z-20 hidden md:flex">
+                        <button id="zoom-in" class="w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-on-surface hover:text-primary hover:bg-surface-bright transition-colors">
+                            <span class="material-symbols-outlined">add</span>
+                        </button>
+                        <button id="zoom-out" class="w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-on-surface hover:text-primary hover:bg-surface-bright transition-colors">
+                            <span class="material-symbols-outlined">remove</span>
+                        </button>
+                        <button id="recenter-map" class="w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-secondary hover:text-primary mt-2 transition-colors">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">my_location</span>
+                        </button>
+                    </div>
+                    <!-- Mobile Map Controls -->
+                    <div class="absolute bottom-4 right-4 flex flex-col gap-2 z-20 md:hidden">
+                        <button id="recenter-map-mobile" class="w-10 h-10 glass-panel rounded-full shadow-md flex items-center justify-center text-secondary transition-colors">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">my_location</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant w-full py-xl rounded-t-xl mt-xl">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-lg px-margin-desktop py-lg max-w-7xl mx-auto">
+                <!-- Brand Column -->
+                <div class="col-span-1 md:col-span-1 flex flex-col items-start gap-sm">
+                    <span class="font-headline-md text-headline-md text-secondary font-black">Amul Kool</span>
+                    <p class="font-body-md text-body-md text-on-surface-variant max-w-xs mt-xs">
+                        Bringing you the taste of authentic refreshment. Chill out with our range of flavored milk beverages.
+                    </p>
+                </div>
+                <!-- Links Column 1 -->
+                <div class="col-span-1 flex flex-col gap-sm">
+                    <h4 class="font-label-bold text-label-bold text-secondary uppercase tracking-wider mb-xs">Explore</h4>
+                    <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors hover:translate-x-1 duration-200" href="#">About Us</a>
+                    <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors hover:translate-x-1 duration-200" href="#">Store Locator</a>
+                    <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors hover:translate-x-1 duration-200" href="#">Contact</a>
+                </div>
+                <!-- Links Column 2 -->
+                <div class="col-span-1 flex flex-col gap-sm">
+                    <h4 class="font-label-bold text-label-bold text-secondary uppercase tracking-wider mb-xs">Legal</h4>
+                    <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors hover:translate-x-1 duration-200" href="#">Terms of Service</a>
+                    <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors hover:translate-x-1 duration-200" href="#">Privacy Policy</a>
+                </div>
+                <!-- Social Column -->
+                <div class="col-span-1 flex flex-col gap-sm">
+                    <h4 class="font-label-bold text-label-bold text-secondary uppercase tracking-wider mb-xs">Stay Chilled</h4>
+                    <div class="flex gap-xs">
+                        <a class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors" href="#">
+                            <span class="material-symbols-outlined text-sm">share</span>
+                        </a>
+                        <a class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors" href="#">
+                            <span class="material-symbols-outlined text-sm">mail</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Copyright -->
+            <div class="max-w-7xl mx-auto px-margin-desktop mt-lg pt-lg border-t border-outline-variant/50 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-sm">
+                <p class="font-body-md text-body-md text-on-surface-variant">© 2024 Amul Dairy. All rights reserved. Always refreshing.</p>
+                <div class="flex items-center gap-xs text-on-surface-variant">
+                    <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+                    <span class="font-label-sm text-label-sm">Made with Love &amp; Real Milk</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Custom Premium Cursor -->
+    <div class="custom-cursor-dot" id="cursor-dot"></div>
+    <div class="custom-cursor-ring" id="cursor-ring"></div>
+
+    <!-- Tap to Enable Sound Promo -->
+    <div id="sound-activation-prompt" class="fixed bottom-6 left-6 z-[200] max-w-xs glass-panel px-4 py-3 rounded-2xl flex items-center gap-3 shadow-lg border border-primary/20 cursor-pointer animate-bounce hover:scale-105 active:scale-95 transition-all duration-300 bg-white/90">
+        <span class="material-symbols-outlined text-primary text-[24px]">music_note</span>
+        <div>
+            <p class="font-label-bold text-[13px] text-on-surface">Enable Sound Effects</p>
+            <p class="font-body-md text-[11px] text-on-surface-variant">Tap anywhere to start audio</p>
+        </div>
+    </div>
+
+    <!-- Floating Sound Control (Mute/Unmute) -->
+    <button id="mute-toggle" class="fixed bottom-6 right-6 z-[200] w-12 h-12 rounded-full glass-panel flex items-center justify-center text-primary shadow-lg border border-primary/20 hover:scale-110 active:scale-95 transition-all duration-300 bg-white/70" title="Toggle Sound">
+        <span class="material-symbols-outlined text-[24px]" id="mute-icon">volume_up</span>
+    </button>
+
+    <!-- Script File -->
+    <script src="app.js"></script>
+</body>
+</html>

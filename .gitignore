@@ -1,0 +1,19 @@
+# Large IDE installers
+Antigravity-x64.exe
+Antigravity IDE/
+
+# Server and local host scripts
+host.py
+server.js
+
+# ZIP Archives
+*.zip
+
+# System & OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & temp files
+*.log
+npm-debug.log*

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Store Finder - Amul Kool Rose</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Plus Jakarta Sans & Be Vietnam Pro -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config injected from system prompt -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "background": "#f7f9fb",
+                        "inverse-primary": "#ffb1c3",
+                        "surface": "#f7f9fb",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container": "#eceef0",
+                        "on-background": "#191c1e",
+                        "surface-dim": "#d8dadc",
+                        "primary-fixed": "#ffd9e0",
+                        "secondary-fixed": "#dce1ff",
+                        "outline": "#847376",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-tertiary-container": "#4a4c4c",
+                        "secondary-container": "#8fa7fe",
+                        "tertiary-container": "#bbbcbc",
+                        "on-surface": "#191c1e",
+                        "secondary": "#4059aa",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#6e3545",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "surface-tint": "#894c5c",
+                        "tertiary": "#5d5f5f",
+                        "on-primary-fixed": "#380a1a",
+                        "outline-variant": "#d6c1c5",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#524346",
+                        "on-secondary-fixed-variant": "#264191",
+                        "primary": "#894c5c",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#733949",
+                        "primary-container": "#f4a7b9",
+                        "inverse-surface": "#2d3133",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#ffb1c3",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#00164e",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary-container": "#1d3989"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "md": "24px",
+                        "lg": "40px",
+                        "xs": "8px",
+                        "xl": "64px",
+                        "gutter": "24px",
+                        "sm": "16px",
+                        "base": "4px",
+                        "margin-desktop": "80px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "label-bold": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        
+        .map-gradient-overlay {
+            background: linear-gradient(to right, theme('colors.surface-bright') 0%, rgba(247, 249, 251, 0) 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-[100] h-20 border-b border-white/20 bg-white/80 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-sm dark:shadow-none transition-all duration-300">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full max-w-7xl mx-auto h-full">
+<!-- Brand Logo -->
+<a class="font-headline-md text-headline-md font-black text-secondary dark:text-secondary-fixed-dim tracking-tighter hover:scale-105 transition-transform" href="#">
+                Amul Kool Rose
+            </a>
+<!-- Navigation Links (Web) -->
+<nav class="hidden md:flex items-center gap-lg">
+<a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary transition-colors hover:scale-105 duration-300" href="#">Our Flavors</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary transition-colors hover:scale-105 duration-300" href="#">Nutrients</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary transition-colors hover:scale-105 duration-300" href="#">Recipes</a>
+<a class="text-primary dark:text-inverse-primary font-bold border-b-2 border-primary pb-1 scale-95 transition-transform" href="#">Store Finder</a>
+</nav>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-md">
+<button class="hidden md:flex items-center gap-xs bg-secondary text-on-secondary px-6 py-2 rounded-full font-label-bold text-label-bold hover:scale-105 transition-transform shadow-sm hover:shadow-md">
+                    Shop Now
+                </button>
+<button class="text-primary dark:text-inverse-primary hover:scale-105 hover:text-primary transition-all duration-300 p-2 rounded-full hover:bg-primary-container/20">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_bag</span>
+</button>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-primary dark:text-inverse-primary p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col md:flex-row relative">
+<!-- Left Panel: Search & List -->
+<aside class="w-full md:w-[450px] lg:w-[500px] flex-shrink-0 bg-surface-bright flex flex-col h-[calc(100vh-80px)] md:h-auto md:border-r border-surface-variant z-10 shadow-lg md:shadow-none relative">
+<!-- Search Header -->
+<div class="p-margin-mobile md:p-md border-b border-surface-variant bg-surface-bright z-20">
+<h1 class="font-headline-md text-headline-md text-on-surface mb-sm">Find Your Chill</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Locate Amul Parlours and authorized retailers nearby.</p>
+<!-- Search Input -->
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface rounded-xl border border-surface-variant focus:border-primary focus:ring-2 focus:ring-primary-container/50 outline-none transition-all font-body-md text-on-surface shadow-sm" placeholder="Enter City or Pincode" type="text" value="Mumbai, 400001"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-secondary hover:text-primary transition-colors hover:bg-primary-container/20 rounded-full" title="Use current location">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+</div>
+<!-- Filters -->
+<div class="flex gap-xs mt-sm overflow-x-auto pb-2 scrollbar-hide">
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full border border-primary bg-primary-container/20 text-primary font-label-bold text-label-sm hover:bg-primary-container/40 transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">storefront</span>
+                        Amul Parlours
+                    </button>
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full border border-surface-variant bg-surface text-on-surface-variant font-label-sm text-label-sm hover:border-primary hover:text-primary transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">shopping_cart</span>
+                        Retailers
+                    </button>
+<button class="flex-shrink-0 px-4 py-1.5 rounded-full border border-surface-variant bg-surface text-on-surface-variant font-label-sm text-label-sm hover:border-primary hover:text-primary transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">local_cafe</span>
+                        Cafes
+                    </button>
+</div>
+</div>
+<!-- Store List -->
+<div class="flex-grow overflow-y-auto bg-surface-container-lowest p-margin-mobile md:p-md flex flex-col gap-sm">
+<!-- Store Card 1 (Active) -->
+<div class="glass-panel p-4 rounded-xl cursor-pointer border-primary shadow-[0_4px_20px_rgba(137,76,92,0.1)] transition-all relative overflow-hidden group">
+<div class="absolute right-0 top-0 w-16 h-16 bg-primary-container/30 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md !text-[18px] text-on-surface">Amul Parlour - Colaba</h3>
+<span class="bg-primary-container text-on-primary-container px-2 py-0.5 rounded text-label-sm font-label-bold whitespace-nowrap">0.5 km</span>
+</div>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-3 flex items-start gap-1">
+<span class="material-symbols-outlined text-[16px] mt-0.5 text-tertiary">location_on</span>
+                        12, Causeway Road, Colaba, Mumbai, Maharashtra 400001
+                    </p>
+<div class="flex items-center gap-4 mb-4">
+<span class="flex items-center gap-1 font-label-sm text-[13px] text-secondary">
+<span class="material-symbols-outlined text-[14px] text-secondary">schedule</span>
+                            Open until 10:00 PM
+                        </span>
+<span class="flex items-center gap-1 font-label-sm text-[13px] text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">local_drink</span>
+                            Rose in stock
+                        </span>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-secondary text-on-secondary py-2 rounded-lg font-label-bold text-label-sm hover:bg-secondary/90 transition-colors flex items-center justify-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">directions</span>
+                            Directions
+                        </button>
+<button class="flex-1 bg-surface-variant text-on-surface-variant py-2 rounded-lg font-label-bold text-label-sm hover:bg-surface-dim transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[18px]">call</span>
+                            Call
+                        </button>
+</div>
+</div>
+<!-- Store Card 2 -->
+<div class="bg-surface p-4 rounded-xl cursor-pointer border border-surface-variant hover:border-primary/50 hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-label-bold text-[16px] text-on-surface group-hover:text-primary transition-colors">Daily Needs Supermart</h3>
+<span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded text-label-sm font-label-bold whitespace-nowrap">1.2 km</span>
+</div>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-3 flex items-start gap-1">
+<span class="material-symbols-outlined text-[16px] mt-0.5 text-tertiary">location_on</span>
+                        Shop 4, Fort Market, DN Road, Mumbai, 400001
+                    </p>
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1 font-label-sm text-[13px] text-secondary">
+<span class="material-symbols-outlined text-[14px] text-secondary">schedule</span>
+                            Open until 11:00 PM
+                        </span>
+</div>
+</div>
+<!-- Store Card 3 -->
+<div class="bg-surface p-4 rounded-xl cursor-pointer border border-surface-variant hover:border-primary/50 hover:shadow-md transition-all group">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-label-bold text-[16px] text-on-surface group-hover:text-primary transition-colors">Reliance Fresh - Nariman Point</h3>
+<span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded text-label-sm font-label-bold whitespace-nowrap">2.5 km</span>
+</div>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-3 flex items-start gap-1">
+<span class="material-symbols-outlined text-[16px] mt-0.5 text-tertiary">location_on</span>
+                        Ground Floor, Express Towers, Nariman Point, Mumbai
+                    </p>
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1 font-label-sm text-[13px] text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                            Closes at 9:00 PM
+                        </span>
+</div>
+</div>
+<!-- Loading indicator -->
+<div class="py-4 flex justify-center items-center gap-2 text-primary">
+<span class="material-symbols-outlined animate-spin">refresh</span>
+<span class="font-label-sm text-label-sm">Loading more stores...</span>
+</div>
+</div>
+</aside>
+<!-- Right Panel: Interactive Map Area -->
+<div class="flex-grow relative bg-surface-container-high min-h-[400px] md:min-h-full">
+<!-- Gradient Overlay for smooth transition from list to map -->
+<div class="hidden md:block absolute left-0 top-0 bottom-0 w-8 map-gradient-overlay z-10 pointer-events-none"></div>
+<!-- Map Image Placeholder (Simulating an interactive map) -->
+<div class="absolute inset-0 w-full h-full bg-surface-container-highest">
+<!-- Decorative map pattern -->
+<div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(theme('colors.primary') 1px, transparent 1px); background-size: 20px 20px;"></div>
+<!-- Map Background Image -->
+<img alt="Map of Mumbai" class="w-full h-full object-cover opacity-60 mix-blend-multiply" data-alt="A stylized, light-mode digital map interface centered on Mumbai. The map features a clean, minimalistic aesthetic with soft roads and subtle terrain details in pale greys and whites, accented by vibrant rose pink and deep blue hues. The overall mood is modern, functional, and refreshing, aligning with a premium chilled beverage brand identity." data-location="Mumbai" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7N38w5eMR6Tc86paBkLQOvrQFzVylFFAU0MLI_fy_NU5ewoTeSLZiAIiWP2HmNgl1hJfN1tu6NB9--Leb0NIVLwskmlCyYnVbiowBFUPzP0A06bSIwQphR2kYuYjSpOpN-B41dmfznDqTMRPrFhm3DDSux9OXkAJC1Z0_veQKHTaie_9Xk_AXL01xs8xqsfJPBbi6cU5cBo2YXiDL6bn5V19pCN2skwBZ_rjG_ZcAolnk13X3aWu5uoDjJh7XaMWQEdl3Bg0zAk0"/>
+<!-- Interactive Map Pins -->
+<!-- Active Pin (Colaba) -->
+<div class="absolute top-[45%] left-[40%] transform -translate-x-1/2 -translate-y-1/2 z-20 group cursor-pointer">
+<!-- Ripple Effect -->
+<div class="absolute inset-0 bg-primary/30 rounded-full animate-ping opacity-75 scale-150"></div>
+<!-- Pin Marker -->
+<div class="relative w-12 h-12 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-lg border-2 border-white transform transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">storefront</span>
+</div>
+<!-- Tooltip -->
+<div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-48 glass-panel p-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
+<p class="font-label-bold text-[12px] text-on-surface text-center">Amul Parlour - Colaba</p>
+</div>
+</div>
+<!-- Inactive Pin (Fort) -->
+<div class="absolute top-[35%] left-[45%] transform -translate-x-1/2 -translate-y-1/2 z-10 group cursor-pointer">
+<div class="relative w-8 h-8 bg-surface text-secondary rounded-full flex items-center justify-center shadow-md border-2 border-secondary/50 transition-all group-hover:bg-secondary group-hover:text-on-secondary group-hover:scale-110">
+<span class="material-symbols-outlined text-[16px]">shopping_cart</span>
+</div>
+</div>
+<!-- Inactive Pin (Nariman Point) -->
+<div class="absolute top-[50%] left-[35%] transform -translate-x-1/2 -translate-y-1/2 z-10 group cursor-pointer">
+<div class="relative w-8 h-8 bg-surface text-secondary rounded-full flex items-center justify-center shadow-md border-2 border-secondary/50 transition-all group-hover:bg-secondary group-hover:text-on-secondary group-hover:scale-110">
+<span class="material-symbols-outlined text-[16px]">shopping_cart</span>
+</div>
+</div>
+</div>
+<!-- Floating Action Controls on Map -->
+<div class="absolute bottom-margin-desktop right-margin-desktop flex flex-col gap-2 z-20 hidden md:flex">
+<button class="w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-on-surface hover:text-primary hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-on-surface hover:text-primary hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<button class="w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-secondary hover:text-primary mt-2 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">my_location</span>
+</button>
+</div>
+<!-- Mobile Map Controls -->
+<div class="absolute bottom-4 right-4 flex flex-col gap-2 z-20 md:hidden">
+<button class="w-10 h-10 glass-panel rounded-full shadow-md flex items-center justify-center text-secondary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">my_location</span>
+</button>
+</div>
+<!-- Product Decor overlay (subtle hint of the brand) -->
+<div class="absolute bottom-0 left-8 z-10 pointer-events-none hidden lg:block opacity-80 mix-blend-multiply drop-shadow-xl transform translate-y-1/4">
+<img alt="Chilled Rose Beverage" class="h-[300px] w-auto object-contain" data-alt="A stylized, frosted glass bottle filled with vibrant rose pink milk beverage, covered in condensation. The bottle sits on a clean, light surface, catching a soft, high-key studio light that emphasizes the refreshing, chilled nature of the drink. The aesthetic is modern, minimalist, and perfectly aligns with a premium rose-flavored beverage brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkHhZiVy-ZYT5VJdkLwSmuock1KIVhxp8UzrSykvSSDeF_JAAgfakjO5yeKTqRudJJQAJ-L_S7LJ_6LJUdUCGYOWBd1BMnTF-KSHZHYxep1bZZZhS6ZUYCl0ZZckwiyuqSspoDXOSe2_zveSo0GyKtTCKRP15pG-3w3qIGrBCTzTbqmsnOlIIPu7TZvb7KxtsjClIoDw_M1f9RXlh2ITGwNbznrnBXALe95nYScBSRqc5aAUehudlSE1uyyHMQrBg1epBL9jukskI"/>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface w-full py-xl rounded-t-xl border-t border-outline-variant relative z-[100]">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg px-margin-mobile md:px-margin-desktop py-lg max-w-7xl mx-auto">
+<!-- Brand Column -->
+<div class="col-span-1 md:col-span-2">
+<h2 class="font-headline-md text-headline-md text-secondary dark:text-secondary-fixed font-black mb-4">Amul Kool Rose</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 max-w-sm">Experience the refreshing taste of rose milk. Chill out and find your nearest store today.</p>
+<p class="font-label-bold text-label-bold text-on-surface-variant">© 2024 Amul Dairy. All rights reserved. Always refreshing.</p>
+</div>
+<!-- Links Column -->
+<div class="col-span-1 md:col-span-2 grid grid-cols-2 gap-md">
+<div class="flex flex-col gap-3">
+<a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors hover:translate-x-1 duration-200" href="#">About Us</a>
+<a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors hover:translate-x-1 duration-200" href="#">Contact</a>
+<a class="font-label-bold text-label-bold text-primary font-bold hover:translate-x-1 transition-transform duration-200" href="#">Store Locator</a>
+</div>
+<div class="flex flex-col gap-3">
+<a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors hover:translate-x-1 duration-200" href="#">Terms of Service</a>
+<a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors hover:translate-x-1 duration-200" href="#">Privacy Policy</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
